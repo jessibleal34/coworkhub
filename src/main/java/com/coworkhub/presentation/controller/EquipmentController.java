@@ -1,0 +1,82 @@
+
+package com.coworkhub.presentation.controller;
+
+import java.util.List;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.coworkhub.business.service.EquipmentService;
+import com.coworkhub.persistence.entity.Equipment;
+import com.coworkhub.presentation.dto.EquipmentMapper;
+import com.coworkhub.presentation.dto.EquipmentRequest;
+import com.coworkhub.presentation.dto.EquipmentResponse;
+
+import jakarta.validation.Valid;
+
+@RestController
+@RequestMapping("/api/equipment")
+public class EquipmentController {
+
+    private final EquipmentService equipmentService;
+
+    public EquipmentController(EquipmentService equipmentService) {
+        this.equipmentService = equipmentService;
+    }
+
+    @GetMapping
+    public List<EquipmentResponse> findAll() {
+        return equipmentService.findAll()
+                .stream()
+                .map(EquipmentMapper::toResponse)
+                .toList();
+    }
+
+    @GetMapping("/{id}")
+    public EquipmentResponse findById(@PathVariable Long id) {
+        Equipment equipment = equipmentService.findById(id);
+
+        return EquipmentMapper.toResponse(equipment);
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public EquipmentResponse create(
+            @Valid @RequestBody EquipmentRequest request) {
+
+        Equipment equipment = EquipmentMapper.toEntity(request);
+
+        Equipment savedEquipment = equipmentService.save(equipment);
+
+        return EquipmentMapper.toResponse(savedEquipment);
+    }
+
+    @PutMapping("/{id}")
+    public EquipmentResponse update(
+            @PathVariable Long id,
+            @Valid @RequestBody EquipmentRequest request) {
+
+        Equipment equipment = equipmentService.findById(id);
+
+        equipment.setName(request.name());
+
+        Equipment updatedEquipment = equipmentService.save(equipment);
+
+        return EquipmentMapper.toResponse(updatedEquipment);
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable Long id) {
+        equipmentService.delete(id);
+    }
+}
+
