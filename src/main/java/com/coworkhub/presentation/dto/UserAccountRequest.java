@@ -1,4 +1,5 @@
 
+
 package com.coworkhub.presentation.dto;
 
 import com.coworkhub.persistence.entity.Role;
@@ -17,7 +18,10 @@ public record UserAccountRequest(
     String password,
 
     @NotNull(message = "Role is required")
-    Role role
+    Role role,
+
+    Long memberId
 
 ) {}
+
 

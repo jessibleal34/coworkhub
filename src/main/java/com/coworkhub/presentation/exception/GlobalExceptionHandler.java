@@ -9,6 +9,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
+import com.coworkhub.business.exception.ResourceAlreadyExistsException;
 import com.coworkhub.business.exception.ResourceNotFoundException;
 import com.coworkhub.presentation.dto.ApiErrorResponse;
 
@@ -45,4 +46,18 @@ public ResponseEntity<ApiErrorResponse> handleValidation(
 
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 }
+
+@ExceptionHandler(ResourceAlreadyExistsException.class)
+public ResponseEntity<ApiErrorResponse> handleAlreadyExists(
+        ResourceAlreadyExistsException exception) {
+
+    ApiErrorResponse error = new ApiErrorResponse(
+            exception.getMessage(),
+            "RESOURCE_ALREADY_EXISTS",
+            LocalDateTime.now()
+    );
+
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+}
+
 }
