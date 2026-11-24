@@ -5,20 +5,26 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import com.coworkhub.business.exception.ResourceAlreadyExistsException;
 import com.coworkhub.business.exception.ResourceNotFoundException;
 import com.coworkhub.business.service.MembershipPlanService;
 import com.coworkhub.persistence.entity.MembershipPlan;
+import com.coworkhub.persistence.repository.MemberRepository;
 import com.coworkhub.persistence.repository.MembershipPlanRepository;
 
 @Service
 public class MembershipPlanServiceImpl implements MembershipPlanService {
 
     private final MembershipPlanRepository membershipPlanRepository;
+    private final MemberRepository memberRepository;
 
-    public MembershipPlanServiceImpl(
-            MembershipPlanRepository membershipPlanRepository) {
-        this.membershipPlanRepository = membershipPlanRepository;
-    }
+   public MembershipPlanServiceImpl(
+        MembershipPlanRepository membershipPlanRepository,
+        MemberRepository memberRepository) {
+
+    this.membershipPlanRepository = membershipPlanRepository;
+    this.memberRepository = memberRepository;
+}
 
     @Override
     public List<MembershipPlan> findAll() {
@@ -36,11 +42,16 @@ public class MembershipPlanServiceImpl implements MembershipPlanService {
     public MembershipPlan save(MembershipPlan membershipPlan) {
         return membershipPlanRepository.save(membershipPlan);
     }
+@Override
+public void delete(Long id) {
+    MembershipPlan plan = findById(id);
 
-    @Override
-    public void delete(Long id) {
-        MembershipPlan membershipPlan = findById(id);
-        membershipPlanRepository.delete(membershipPlan);
+    if (memberRepository.existsByMembershipPlan_Id(id)) {
+        throw new ResourceAlreadyExistsException(
+                "Cannot delete a membership plan assigned to members"
+        );
     }
-}
 
+    membershipPlanRepository.delete(plan);
+}
+}

@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import com.coworkhub.persistence.entity.BookingItem;
 
 public interface BookingItemRepository extends JpaRepository<BookingItem, Long> {
+boolean existsByAdditionalService_Id(Long serviceId);
 
 }
 

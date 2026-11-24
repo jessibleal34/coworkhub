@@ -1,8 +1,10 @@
 package com.coworkhub.presentation.exception;
 
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.stream.Collectors;
 
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -12,6 +14,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import com.coworkhub.business.exception.ResourceAlreadyExistsException;
 import com.coworkhub.business.exception.ResourceNotFoundException;
 import com.coworkhub.presentation.dto.ApiErrorResponse;
+
+import java.util.Map;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -56,6 +60,17 @@ public ResponseEntity<ApiErrorResponse> handleAlreadyExists(
             "RESOURCE_ALREADY_EXISTS",
             LocalDateTime.now()
     );
+
+    return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+}
+@ExceptionHandler(DataIntegrityViolationException.class)
+public ResponseEntity<Map<String, Object>> handleDuplicate(
+        DataIntegrityViolationException ex) {
+
+    Map<String, Object> error = new HashMap<>();
+    error.put("error", "The record already exists or violates a database constraint");
+    error.put("codigo", 409);
+    error.put("timestamp", LocalDateTime.now());
 
     return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
 }

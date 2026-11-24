@@ -18,6 +18,7 @@ import com.coworkhub.persistence.entity.Location;
 import com.coworkhub.presentation.dto.LocationMapper;
 import com.coworkhub.presentation.dto.LocationRequest;
 import com.coworkhub.presentation.dto.LocationResponse;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import jakarta.validation.Valid;
 
@@ -29,8 +30,9 @@ public class LocationController {
 
     public LocationController(LocationService locationService) {
         this.locationService = locationService;
-    }
+    } 
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     @GetMapping
     public List<LocationResponse> findAll() {
         return locationService.findAll()
@@ -38,12 +40,14 @@ public class LocationController {
                 .map(LocationMapper::toResponse)
                 .toList();
     }
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
 
     @GetMapping("/{id}")
     public LocationResponse findById(@PathVariable Long id) {
         Location location = locationService.findById(id);
         return LocationMapper.toResponse(location);
     }
+    @PreAuthorize("hasRole('ADMIN')")
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -53,7 +57,7 @@ public class LocationController {
 
         return LocationMapper.toResponse(savedLocation);
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public LocationResponse update(
             @PathVariable Long id,
@@ -71,6 +75,7 @@ public class LocationController {
 
         return LocationMapper.toResponse(updatedLocation);
     }
+    @PreAuthorize("hasRole('ADMIN')")
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

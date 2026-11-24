@@ -20,6 +20,7 @@ import com.coworkhub.persistence.entity.UserAccount;
 import com.coworkhub.presentation.dto.UserAccountMapper;
 import com.coworkhub.presentation.dto.UserAccountRequest;
 import com.coworkhub.presentation.dto.UserAccountResponse;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import jakarta.validation.Valid;
 
@@ -36,7 +37,7 @@ public class UserAccountController {
         this.userAccountService = userAccountService;
         this.memberService = memberService;
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public List<UserAccountResponse> findAll() {
         return userAccountService.findAll()
@@ -45,13 +46,14 @@ public class UserAccountController {
                 .toList();
     }
 
+    @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}")
     public UserAccountResponse findById(@PathVariable Long id) {
         UserAccount userAccount = userAccountService.findById(id);
 
         return UserAccountMapper.toResponse(userAccount);
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public UserAccountResponse create(

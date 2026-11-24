@@ -19,8 +19,11 @@ import com.coworkhub.persistence.entity.Equipment;
 import com.coworkhub.presentation.dto.EquipmentMapper;
 import com.coworkhub.presentation.dto.EquipmentRequest;
 import com.coworkhub.presentation.dto.EquipmentResponse;
+import org.springframework.security.access.prepost.PreAuthorize;
 
 import jakarta.validation.Valid;
+
+
 
 @RestController
 @RequestMapping("/api/equipment")
@@ -31,6 +34,7 @@ public class EquipmentController {
     public EquipmentController(EquipmentService equipmentService) {
         this.equipmentService = equipmentService;
     }
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
 
     @GetMapping
     public List<EquipmentResponse> findAll() {
@@ -40,12 +44,14 @@ public class EquipmentController {
                 .toList();
     }
 
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     @GetMapping("/{id}")
     public EquipmentResponse findById(@PathVariable Long id) {
         Equipment equipment = equipmentService.findById(id);
 
         return EquipmentMapper.toResponse(equipment);
     }
+    @PreAuthorize("hasRole('ADMIN')")
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -58,7 +64,7 @@ public class EquipmentController {
 
         return EquipmentMapper.toResponse(savedEquipment);
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public EquipmentResponse update(
             @PathVariable Long id,
@@ -72,7 +78,7 @@ public class EquipmentController {
 
         return EquipmentMapper.toResponse(updatedEquipment);
     }
-
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {
