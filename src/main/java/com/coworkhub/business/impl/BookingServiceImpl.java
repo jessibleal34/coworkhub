@@ -247,11 +247,8 @@ private void calculateBookingCosts(Booking booking) {
                     .getOverageDiscount();
 
     java.math.BigDecimal discountFactor =
-            java.math.BigDecimal.ONE.subtract(
-                    discount.divide(
-                            java.math.BigDecimal.valueOf(100),
-                            4,
-                            java.math.RoundingMode.HALF_UP));
+        java.math.BigDecimal.ONE.subtract(discount);
+        
 
     java.math.BigDecimal roomCost =
             billableHours.multiply(booking.getRoom().getHourlyRate())

@@ -20,9 +20,15 @@ import com.coworkhub.presentation.dto.EquipmentMapper;
 import com.coworkhub.presentation.dto.EquipmentRequest;
 import com.coworkhub.presentation.dto.EquipmentResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import jakarta.validation.Valid;
 
+@Tag(
+    name = "Equipamientos",
+    description = "Gestión de los equipamientos disponibles para las salas de CoWorkHub"
+)
 
 
 @RestController
@@ -34,6 +40,11 @@ public class EquipmentController {
     public EquipmentController(EquipmentService equipmentService) {
         this.equipmentService = equipmentService;
     }
+
+    @Operation(
+    summary = "Consultar equipamientos",
+    description = "Obtiene el listado de todos los equipamientos registrados."
+)
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
 
     @GetMapping
@@ -44,6 +55,11 @@ public class EquipmentController {
                 .toList();
     }
 
+    @Operation(
+    summary = "Consultar equipamiento por ID",
+    description = "Busca un equipamiento específico mediante su identificador."
+)
+
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     @GetMapping("/{id}")
     public EquipmentResponse findById(@PathVariable Long id) {
@@ -51,6 +67,11 @@ public class EquipmentController {
 
         return EquipmentMapper.toResponse(equipment);
     }
+
+    @Operation(
+    summary = "Registrar equipamiento",
+    description = "Registra un nuevo equipamiento en el catálogo de CoWorkHub."
+)
     @PreAuthorize("hasRole('ADMIN')")
 
     @PostMapping
@@ -64,6 +85,12 @@ public class EquipmentController {
 
         return EquipmentMapper.toResponse(savedEquipment);
     }
+
+
+    @Operation(
+    summary = "Actualizar equipamiento",
+    description = "Modifica el nombre de un equipamiento existente."
+)
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public EquipmentResponse update(
@@ -78,6 +105,12 @@ public class EquipmentController {
 
         return EquipmentMapper.toResponse(updatedEquipment);
     }
+
+
+    @Operation(
+    summary = "Eliminar equipamiento",
+    description = "Elimina un equipamiento del catálogo. La operación puede rechazarse si está asociado a una sala."
+)
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

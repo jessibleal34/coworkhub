@@ -11,8 +11,15 @@ import com.coworkhub.business.service.AuthResult;
 import com.coworkhub.business.service.AuthService;
 import com.coworkhub.presentation.dto.AuthRequest;
 import com.coworkhub.presentation.dto.AuthResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import jakarta.validation.Valid;
+
+@Tag(
+    name = "Autenticación",
+    description = "Gestión del inicio de sesión y autenticación mediante tokens JWT"
+)
 
 @RestController
 @RequestMapping("/api/auth")
@@ -23,7 +30,19 @@ public class AuthController {
     public AuthController(AuthService authService) {
         this.authService = authService;
     }
+    
 
+
+    @Operation(
+    summary = "Iniciar sesión",
+    description = """
+        Autentica al usuario mediante nombre de usuario y contraseña.
+        Si las credenciales son correctas, genera un token JWT
+        que permite acceder a los endpoints protegidos.
+        La respuesta contiene el token, el tipo de autenticación,
+        el nombre de usuario y el rol asignado.
+        """
+)
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(
             @Valid @RequestBody AuthRequest request) {

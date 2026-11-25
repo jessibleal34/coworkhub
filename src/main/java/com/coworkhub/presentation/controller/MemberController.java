@@ -21,9 +21,17 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 
+
+
+@Tag(
+    name = "Miembros",
+    description = "Gestión de miembros, planes de membresía y consumo mensual de CoWorkHub"
+)
 @RestController
 @RequestMapping("/api/members")
 public class MemberController {
@@ -42,6 +50,12 @@ public MemberController(
     this.bookingService = bookingService;
 }
 
+
+@Operation(
+    summary = "Consultar todos los miembros",
+    description = "Obtiene el listado de miembros registrados en CoWorkHub."
+)
+
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
 
     @GetMapping
@@ -51,6 +65,12 @@ public MemberController(
                 .map(MemberMapper::toResponse)
                 .toList();
     }
+
+
+    @Operation(
+    summary = "Consultar miembro por ID",
+    description = "Busca un miembro específico mediante su identificador."
+)
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     @GetMapping("/{id}")
     public MemberResponse findById(@PathVariable Long id) {
@@ -58,6 +78,14 @@ public MemberController(
 
         return MemberMapper.toResponse(member);
     }
+
+
+
+
+    @Operation(
+    summary = "Registrar miembro",
+    description = "Registra un nuevo miembro con sus datos personales y el plan de membresía asignado."
+)
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -73,6 +101,12 @@ public MemberController(
 
         return MemberMapper.toResponse(savedMember);
     }
+
+
+    @Operation(
+    summary = "Actualizar miembro",
+    description = "Modifica los datos personales, estado y plan de membresía de un miembro existente."
+)
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public MemberResponse update(
@@ -94,6 +128,13 @@ public MemberController(
 
         return MemberMapper.toResponse(updatedMember);
     }
+
+
+
+    @Operation(
+    summary = "Consultar consumo mensual",
+    description = "Consulta las horas utilizadas por un miembro durante un mes específico, identificado mediante el parámetro mes en formato yyyy-MM. Los miembros solo pueden consultar su propio consumo."
+)
     @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)

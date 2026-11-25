@@ -8,10 +8,15 @@ import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
-import com.coworkhub.business.exception.ResourceNotFoundException;
-import com.coworkhub.business.exception.ResourceAlreadyExistsException;
 import com.coworkhub.business.service.EquipmentService;
 import com.coworkhub.business.service.LocationService;
 import com.coworkhub.business.service.RoomService;
@@ -22,7 +27,15 @@ import com.coworkhub.presentation.dto.RoomMapper;
 import com.coworkhub.presentation.dto.RoomRequest;
 import com.coworkhub.presentation.dto.RoomResponse;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+
+
+ @Tag(
+    name = "Salas",
+    description = "Gestión de salas, capacidades, tarifas, sedes y equipamientos de CoWorkHub"
+)
 
 @RestController
 @RequestMapping("/api/rooms")
@@ -40,7 +53,12 @@ public class RoomController {
         this.locationService = locationService;
         this.equipmentService = equipmentService;
     }
+    
 
+    @Operation(
+    summary = "Consultar todas las salas",
+    description = "Obtiene el listado de salas registradas en CoWorkHub."
+)
     @GetMapping
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     public ResponseEntity<List<RoomResponse>> findAll() {
@@ -52,7 +70,12 @@ public class RoomController {
 
         return ResponseEntity.ok(rooms);
     }
+    
 
+    @Operation(
+    summary = "Consultar sala por ID",
+    description = "Busca una sala específica mediante su identificador."
+)
     @GetMapping("/{id}")
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     public ResponseEntity<RoomResponse> findById(@PathVariable Long id) {
@@ -62,6 +85,11 @@ public class RoomController {
         );
     }
 
+
+    @Operation(
+    summary = "Registrar una sala",
+    description = "Registra una nueva sala indicando nombre, tipo, capacidad, tarifa por hora, sede y equipamientos."
+             )
     @PostMapping
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<RoomResponse> create(
@@ -73,6 +101,13 @@ public class RoomController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(RoomMapper.toResponse(savedRoom));
     }
+
+
+
+    @Operation(
+    summary = "Actualizar una sala",
+    description = "Modifica la información de una sala existente, incluyendo sus características, sede y equipamientos."
+)
 
     @PutMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")
@@ -89,6 +124,13 @@ public class RoomController {
 
         return ResponseEntity.ok(RoomMapper.toResponse(updatedRoom));
     }
+
+
+
+    @Operation(
+    summary = "Eliminar una sala",
+    description = "Elimina una sala registrada. La operación puede rechazarse si existen reservas asociadas."
+)
 
     @DeleteMapping("/{id}")
     @PreAuthorize("hasRole('ADMIN')")

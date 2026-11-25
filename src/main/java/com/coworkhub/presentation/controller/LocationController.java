@@ -3,6 +3,7 @@ package com.coworkhub.presentation.controller;
 import java.util.List;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -18,9 +19,15 @@ import com.coworkhub.persistence.entity.Location;
 import com.coworkhub.presentation.dto.LocationMapper;
 import com.coworkhub.presentation.dto.LocationRequest;
 import com.coworkhub.presentation.dto.LocationResponse;
-import org.springframework.security.access.prepost.PreAuthorize;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+
+@Tag(
+    name = "Sedes",
+    description = "Gestión de las sedes de CoWorkHub"
+)
 
 @RestController
 @RequestMapping("/api/locations")
@@ -31,7 +38,11 @@ public class LocationController {
     public LocationController(LocationService locationService) {
         this.locationService = locationService;
     } 
-
+    
+    @Operation(
+    summary = "Consultar todas las sedes",
+    description = "Obtiene todas las sedes registradas en CoWorkHub."
+                )
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     @GetMapping
     public List<LocationResponse> findAll() {
@@ -40,15 +51,26 @@ public class LocationController {
                 .map(LocationMapper::toResponse)
                 .toList();
     }
-    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
 
+   
+
+    @Operation(
+    summary = "Consultar sede por ID",
+    description = "Busca una sede específica mediante su identificador."
+)    
+    @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     @GetMapping("/{id}")
     public LocationResponse findById(@PathVariable Long id) {
         Location location = locationService.findById(id);
         return LocationMapper.toResponse(location);
     }
-    @PreAuthorize("hasRole('ADMIN')")
 
+    @Operation(
+    summary = "Registrar sede",
+    description = "Permite registrar una nueva sede con nombre, ciudad, dirección y horarios."
+)
+
+    @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public LocationResponse create(@Valid @RequestBody LocationRequest request) {
@@ -57,6 +79,12 @@ public class LocationController {
 
         return LocationMapper.toResponse(savedLocation);
     }
+
+     @Operation(
+    summary = "Actualizar sede",
+    description = "Permite modificar los datos de una sede existente."
+)
+
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public LocationResponse update(
@@ -75,8 +103,14 @@ public class LocationController {
 
         return LocationMapper.toResponse(updatedLocation);
     }
-    @PreAuthorize("hasRole('ADMIN')")
 
+
+    @Operation(
+    summary = "Eliminar sede",
+    description = "Elimina una sede registrada en el sistema."
+)
+    
+    @PreAuthorize("hasRole('ADMIN')")
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void delete(@PathVariable Long id) {

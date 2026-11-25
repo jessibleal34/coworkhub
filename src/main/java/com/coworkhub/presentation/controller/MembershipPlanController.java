@@ -15,6 +15,13 @@ import com.coworkhub.presentation.dto.MembershipPlanResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
 
 import jakarta.validation.Valid;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(
+    name = "Planes de membresía",
+    description = "Gestión de los planes, horas incluidas, descuentos y límites de reservas de CoWorkHub"
+)
 
 @RestController
 @RequestMapping("/api/membership-plans")
@@ -26,6 +33,13 @@ public class MembershipPlanController {
             MembershipPlanService membershipPlanService) {
         this.membershipPlanService = membershipPlanService;
     }
+
+
+
+    @Operation(
+    summary = "Consultar todos los planes",
+    description = "Obtiene el listado de planes de membresía registrados en CoWorkHub."
+)
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     @GetMapping
     public List<MembershipPlanResponse> findAll() {
@@ -34,6 +48,13 @@ public class MembershipPlanController {
                 .map(MembershipPlanMapper::toResponse)
                 .toList();
     }
+
+
+
+    @Operation(
+    summary = "Consultar plan por ID",
+    description = "Busca un plan de membresía mediante su identificador."
+)
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     @GetMapping("/{id}")
     public MembershipPlanResponse findById(@PathVariable Long id) {
@@ -41,6 +62,13 @@ public class MembershipPlanController {
 
         return MembershipPlanMapper.toResponse(plan);
     }
+
+
+
+    @Operation(
+    summary = "Actualizar plan de membresía",
+    description = "Modifica las características de un plan de membresía existente."
+)
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
@@ -53,6 +81,13 @@ public class MembershipPlanController {
 
         return MembershipPlanMapper.toResponse(savedPlan);
     }
+
+
+
+    @Operation(
+    summary = "Eliminar plan de membresía",
+    description = "Elimina un plan de membresía. La operación puede rechazarse si existen miembros asociados."
+)
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
     public MembershipPlanResponse update(

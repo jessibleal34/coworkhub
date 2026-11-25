@@ -21,8 +21,16 @@ import com.coworkhub.presentation.dto.UserAccountMapper;
 import com.coworkhub.presentation.dto.UserAccountRequest;
 import com.coworkhub.presentation.dto.UserAccountResponse;
 import org.springframework.security.access.prepost.PreAuthorize;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
 import jakarta.validation.Valid;
+
+
+@Tag(
+    name = "Cuentas de usuario",
+    description = "Administración de cuentas, credenciales y asociación de usuarios con miembros de CoWorkHub"
+)
 
 @RestController
 @RequestMapping("/api/user-accounts")
@@ -37,6 +45,13 @@ public class UserAccountController {
         this.userAccountService = userAccountService;
         this.memberService = memberService;
     }
+
+
+
+    @Operation(
+    summary = "Consultar todas las cuentas",
+    description = "Obtiene el listado de cuentas de usuario registradas. Disponible únicamente para ADMIN."
+)
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping
     public List<UserAccountResponse> findAll() {
@@ -46,6 +61,13 @@ public class UserAccountController {
                 .toList();
     }
 
+
+
+    @Operation(
+    summary = "Consultar cuenta por ID",
+    description = "Busca una cuenta de usuario mediante su identificador. Disponible únicamente para ADMIN."
+)
+
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/{id}")
     public UserAccountResponse findById(@PathVariable Long id) {
@@ -53,6 +75,17 @@ public class UserAccountController {
 
         return UserAccountMapper.toResponse(userAccount);
     }
+
+
+    @Operation(
+    summary = "Crear cuenta de usuario",
+    description = """
+        Registra una nueva cuenta con nombre de usuario, contraseña y rol.
+        Opcionalmente permite asociarla a un miembro mediante memberId.
+        Si el miembro ya tiene una cuenta asociada, la operación es rechazada.
+        Disponible únicamente para ADMIN.
+        """
+)
     @PreAuthorize("hasRole('ADMIN')")
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
