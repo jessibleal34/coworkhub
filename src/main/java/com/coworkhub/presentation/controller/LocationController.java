@@ -21,6 +21,8 @@ import com.coworkhub.presentation.dto.LocationRequest;
 import com.coworkhub.presentation.dto.LocationResponse;
 
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 
@@ -39,6 +41,26 @@ public class LocationController {
         this.locationService = locationService;
     } 
     
+
+
+    @ApiResponses(value = {
+    @ApiResponse(
+        responseCode = "200",
+        description = "Sede encontrada correctamente"
+    ),
+    @ApiResponse(
+        responseCode = "401",
+        description = "Usuario no autenticado"
+    ),
+    @ApiResponse(
+        responseCode = "403",
+        description = "Usuario sin permisos"
+    ),
+    @ApiResponse(
+        responseCode = "404",
+        description = "La sede solicitada no existe"
+    )
+})
     @Operation(
     summary = "Consultar todas las sedes",
     description = "Obtiene todas las sedes registradas en CoWorkHub."

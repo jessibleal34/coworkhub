@@ -16,6 +16,13 @@ import com.coworkhub.business.exception.ResourceNotFoundException;
 import com.coworkhub.presentation.dto.ApiErrorResponse;
 
 import java.util.Map;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+
+@Tag(
+    name = "Manejo de errores",
+    description = "Gestión centralizada de errores y respuestas HTTP de CoWorkHub"
+)
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
@@ -32,6 +39,12 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
     }
+
+
+    @Operation(
+    summary = "Manejar recurso no encontrado",
+    description = "Devuelve HTTP 404 cuando el recurso solicitado no existe."
+)
     @ExceptionHandler(MethodArgumentNotValidException.class)
 public ResponseEntity<ApiErrorResponse> handleValidation(
         MethodArgumentNotValidException exception) {
@@ -51,6 +64,10 @@ public ResponseEntity<ApiErrorResponse> handleValidation(
     return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 }
 
+@Operation(
+    summary = "Manejar recursos duplicados",
+    description = "Devuelve HTTP 409 cuando se intenta registrar un recurso que ya existe."
+)
 @ExceptionHandler(ResourceAlreadyExistsException.class)
 public ResponseEntity<ApiErrorResponse> handleAlreadyExists(
         ResourceAlreadyExistsException exception) {
@@ -63,6 +80,12 @@ public ResponseEntity<ApiErrorResponse> handleAlreadyExists(
 
     return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
 }
+
+
+@Operation(
+    summary = "Manejar conflictos de base de datos",
+    description = "Devuelve HTTP 409 cuando se incumple una restricción de integridad de la base de datos."
+         )
 @ExceptionHandler(DataIntegrityViolationException.class)
 public ResponseEntity<Map<String, Object>> handleDuplicate(
         DataIntegrityViolationException ex) {
