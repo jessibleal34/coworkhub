@@ -1,0 +1,705 @@
+{
+  "info": {
+    "_postman_id": "1a347953-4cb0-449c-9122-4978db9808b8",
+    "name": "New Collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58995189",
+    "_collection_link": "https://go.postman.co/collection/58995189-1a347953-4cb0-449c-9122-4978db9808b8?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CoWorkHub - Pruebas de aceptación",
+      "item": [
+        {
+          "name": "01 - Autenticación",
+          "item": [
+            {
+              "name": "login",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NTQxMDM5LCJleHAiOjE3OTU2Mjc0Mzl9.2laDUb1b_ELIuK5591FCv8udGo0_-5t9yQgojrJ3WhI",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"username\": \"admin01\",\r\n  \"password\": \"AdminCoWorkHub2026!\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/auth/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "Consultar perfil",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NTAzNzQ4LCJleHAiOjE3OTU1OTAxNDh9.rWHVGYaIC-KFGqr3x4LUqfNgUAbW9HAFP_ceCWxQ3wc",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"memberId\": 1,\r\n  \"month\": \"2026-11\",\r\n  \"includedHours\": 10,\r\n  \"usedHours\": 5,\r\n  \"remainingHours\": 5,\r\n  \"excessHours\": 0\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/auth/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "auth",
+                    "login"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "Acceso sin token",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NTQxNjAyLCJleHAiOjE3OTU2MjgwMDJ9.Ez5QsguiHR37e4Qd8nM5azp0lHhdOJ-8IuIYgM5-A7M",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"startTime\": \"2026-11-29T08:00:00\",\r\n  \"endTime\": \"2026-11-29T14:00:00\",\r\n  \"attendees\": 2,\r\n  \"roomId\": 3,\r\n  \"memberId\": 4\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/bookings",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "bookings"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "Consultar reserva de otro miembro",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NTQxNjAyLCJleHAiOjE3OTU2MjgwMDJ9.Ez5QsguiHR37e4Qd8nM5azp0lHhdOJ-8IuIYgM5-A7M",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"startTime\": \"2026-11-30T09:00:00\",\r\n  \"endTime\": \"2026-11-30T15:00:00\",\r\n  \"attendees\": 2,\r\n  \"roomId\": 3,\r\n  \"memberId\": 4\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/bookings/8",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "bookings",
+                    "8"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "02 - Reservas",
+          "item": [
+            {
+              "name": "Crear reserva con 2 servicios",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NTQxNjAyLCJleHAiOjE3OTU2MjgwMDJ9.Ez5QsguiHR37e4Qd8nM5azp0lHhdOJ-8IuIYgM5-A7M",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"servico\":\"cafe\",\r\n    \"cantidad\": 2\r\n\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/bookings/2/services?serviceId=ID_SERVICIO&quantity=1",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "bookings",
+                    "2",
+                    "services"
+                  ],
+                  "query": [
+                    {
+                      "key": "serviceId",
+                      "value": "ID_SERVICIO"
+                    },
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    },
+                    {
+                      "key": "quantity",
+                      "value": "1"
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "Crear una reserva consecutiva",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NjM4NjY0LCJleHAiOjE3OTU3MjUwNjR9.hEAe8e3ZTtb57DkjrFdQ8_wpiNSxWrDamVFIGGdy9KA",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"roomId\": 1,\r\n  \"memberId\": 8,\r\n  \"startTime\": \"2026-11-26T10:00:00\",\r\n  \"endTime\": \"2026-11-26T12:00:00\",\r\n  \"attendees\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/bookings",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "bookings"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "Reserva de 45 minutos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NjQ1MDYyLCJleHAiOjE3OTU3MzE0NjJ9.3xt8Hla6n6sIoytfj_AMFWMdVTLtlceGQ3o5gXAnU70",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"roomId\": 1,\r\n  \"memberId\": 8,\r\n  \"startTime\": \"2026-12-26T14:00:00\",\r\n  \"endTime\": \"2026-12-26T14:45:00\",\r\n  \"attendees\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/bookings",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "bookings"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "cancelar una reserva con 30 horas de anticipación",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NjQ1MDYyLCJleHAiOjE3OTU3MzE0NjJ9.3xt8Hla6n6sIoytfj_AMFWMdVTLtlceGQ3o5gXAnU70",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/bookings/1/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "bookings",
+                    "1",
+                    "cancel"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "La penalización del 50 % ",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NjQ1MDYyLCJleHAiOjE3OTU3MzE0NjJ9.3xt8Hla6n6sIoytfj_AMFWMdVTLtlceGQ3o5gXAnU70",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"roomId\": 1,\r\n  \"memberId\": 3,\r\n  \"startTime\": \"2026-11-26T10:00:00\",\r\n  \"endTime\": \"2026-11-26T11:00:00\",\r\n  \"attendees\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/bookings/15/cancel",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "bookings",
+                    "15",
+                    "cancel"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            },
+            {
+              "name": "Confirmar reserva cancelada",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});"
+                    ]
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableCookies": false,
+                "followRedirects": true,
+                "maxResponseSize": 52428800,
+                "protocolVersion": "auto",
+                "strictSSL": false
+              },
+              "request": {
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbjAxIiwiaWF0IjoxNzk1NjQ1MDYyLCJleHAiOjE3OTU3MzE0NjJ9.3xt8Hla6n6sIoytfj_AMFWMdVTLtlceGQ3o5gXAnU70",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "method": "PATCH",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n  \"roomId\": 1,\r\n  \"memberId\": 3,\r\n  \"startTime\": \"2026-11-26T10:00:00\",\r\n  \"endTime\": \"2026-11-26T11:00:00\",\r\n  \"attendees\": 2\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8080/api/bookings/1/confirm",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8080",
+                  "path": [
+                    "api",
+                    "bookings",
+                    "1",
+                    "confirm"
+                  ],
+                  "query": [
+                    {
+                      "key": "utm_source",
+                      "value": "chatgpt.com",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "description": "This is a GET request and it is used to \"get\" data from an endpoint. There is no request body for a GET request, but you can use query parameters to help specify the resource you want data on (e.g., in this request, we have `id=1`).\n\nA successful GET response will have a `200 OK` status, and should include some kind of response body - for example, HTML web content or JSON data."
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}

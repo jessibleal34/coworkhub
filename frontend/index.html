@@ -1,269 +1,201 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#123b2e">
   <title>CoWorkHub | Premium Workspace</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
-  <!-- LOGIN -->
   <section id="loginScreen" class="login-screen">
     <div class="login-visual">
-      <div class="visual-overlay"></div>
-      <div class="brand brand-light">
-        <span class="brand-mark">C</span>
-        <span>CoWork<span class="brand-gold">Hub</span></span>
-      </div>
+      <div class="brand brand-light"><span class="brand-mark">C</span> CoWork<span class="brand-gold">Hub</span></div>
       <div class="login-quote">
         <span class="eyebrow">WORK. CONNECT. GROW.</span>
         <h1>Un espacio para<br>grandes ideas.</h1>
         <p>Tu próximo espacio de trabajo comienza aquí.</p>
       </div>
-      <div class="visual-footer">PREMIUM WORKSPACES · INSPIRED PRODUCTIVITY</div>
+      <small class="visual-footer">PREMIUM WORKSPACES · INSPIRED PRODUCTIVITY</small>
     </div>
 
     <div class="login-panel">
       <div class="login-form-wrap">
-        <div class="brand brand-dark">
-          <span class="brand-mark">C</span>
-          <span>CoWork<span class="brand-green">Hub</span></span>
-        </div>
+        <div class="brand brand-dark"><span class="brand-mark">C</span> CoWork<span class="brand-green">Hub</span></div>
         <span class="eyebrow">BIENVENIDO DE NUEVO</span>
         <h2>Inicia sesión</h2>
         <p class="muted">Ingresa tus credenciales para acceder a tu espacio.</p>
 
         <form id="loginForm">
           <label for="username">Usuario</label>
-          <input id="username" name="username" type="text"
-                 placeholder="Tu nombre de usuario" autocomplete="username" required>
+          <input id="username" required autocomplete="username" placeholder="Tu usuario">
 
           <label for="password">Contraseña</label>
           <div class="password-wrap">
-            <input id="password" name="password" type="password"
-                   placeholder="Tu contraseña" autocomplete="current-password" required>
-            <button type="button" id="togglePassword" class="password-toggle">Ver</button>
+            <input id="password" type="password" required autocomplete="current-password" placeholder="Tu contraseña">
+            <button type="button" id="togglePassword">Ver</button>
           </div>
 
           <p id="loginError" class="error-message"></p>
-          <button class="btn btn-primary btn-full" type="submit" id="loginButton">
-            Ingresar <span>→</span>
-          </button>
+          <button class="btn btn-primary btn-full" id="loginButton" type="submit">Ingresar →</button>
         </form>
-        <p class="login-note">CO WORKHUB · PREMIUM EXPERIENCE</p>
+        <p class="login-note">COWORKHUB · PREMIUM EXPERIENCE</p>
       </div>
     </div>
   </section>
 
-  <!-- APPLICATION -->
   <section id="appScreen" class="app-screen hidden">
     <aside class="sidebar" id="sidebar">
-      <div class="brand brand-light sidebar-brand">
-        <span class="brand-mark">C</span>
-        <span>CoWork<span class="brand-gold">Hub</span></span>
-      </div>
-
+      <div class="brand brand-light sidebar-brand"><span class="brand-mark">C</span> CoWork<span class="brand-gold">Hub</span></div>
       <div class="sidebar-caption">MENÚ PRINCIPAL</div>
+
       <nav class="navigation">
-        <button class="nav-link active" data-view="dashboard"><span>⌂</span> Resumen</button>
-        <button class="nav-link" data-view="locations"><span>⌖</span> Sedes</button>
-        <button class="nav-link" data-view="rooms"><span>▦</span> Salas</button>
-        <button class="nav-link" data-view="bookings"><span>▤</span> Reservas</button>
-        <button class="nav-link" data-view="members" id="membersNav"><span>♙</span> Miembros</button>
+        <button class="nav-link active" data-view="dashboard">⌂ Resumen</button>
+        <button class="nav-link" data-view="locations">⌖ Sedes</button>
+        <button class="nav-link" data-view="rooms">▦ Salas</button>
+        <button class="nav-link" data-view="bookings">▤ Reservas</button>
+        <button class="nav-link" data-view="members" id="membersNav">♙ Miembros</button>
       </nav>
 
       <div class="sidebar-bottom">
         <div class="sidebar-caption">TU CUENTA</div>
         <div class="user-mini">
           <div class="avatar" id="sidebarAvatar">U</div>
-          <div>
-            <strong id="sidebarUsername">Usuario</strong>
-            <small id="sidebarRole">MEMBER</small>
-          </div>
+          <div><strong id="sidebarUsername">Usuario</strong><small id="sidebarRole">MEMBER</small></div>
         </div>
-        <button id="logoutButton" class="nav-link logout-link"><span>↪</span> Cerrar sesión</button>
+        <button id="logoutButton" class="nav-link">↪ Cerrar sesión</button>
       </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
-        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+        <button class="mobile-menu" id="mobileMenu">☰</button>
         <div>
           <span class="eyebrow">YOUR SPACE. YOUR WAY.</span>
           <h2 id="pageTitle">Resumen</h2>
         </div>
-        <div class="topbar-user">
-          <span class="status-dot"></span>
-          <span id="topbarUsername">Usuario</span>
-        </div>
+        <div class="topbar-user"><span class="status-dot"></span><span id="topbarUsername">Usuario</span></div>
       </header>
 
       <div class="content-area">
-        <!-- DASHBOARD -->
         <section id="dashboardView" class="view">
           <div class="welcome-banner">
             <div>
-              <span class="eyebrow light-eyebrow">CO WORKHUB EXPERIENCE</span>
+              <span class="eyebrow light-eyebrow">COWORKHUB EXPERIENCE</span>
               <h1>Trabaja mejor.<br><em>Inspírate cada día.</em></h1>
               <p>Encuentra el espacio ideal para tus próximas ideas.</p>
-              <button class="btn btn-gold" data-go="bookings">Explorar reservas <span>→</span></button>
+              <button class="btn btn-gold" data-go="rooms">Explorar espacios →</button>
             </div>
             <div class="banner-decoration">C</div>
           </div>
 
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">OVERVIEW</span>
-              <h3>Tu espacio de trabajo</h3>
-            </div>
-          </div>
-
+          <div class="section-heading"><div><span class="eyebrow">OVERVIEW</span><h3>Tu espacio de trabajo</h3></div></div>
           <div class="stats-grid">
-            <article class="stat-card">
-              <div class="stat-icon">⌖</div>
-              <span>Sedes disponibles</span>
-              <strong id="statLocations">—</strong>
-            </article>
-            <article class="stat-card">
-              <div class="stat-icon">▦</div>
-              <span>Salas registradas</span>
-              <strong id="statRooms">—</strong>
-            </article>
-            <article class="stat-card">
-              <div class="stat-icon">▤</div>
-              <span>Mis reservas</span>
-              <strong id="statBookings">—</strong>
-            </article>
+            <article class="stat-card"><div class="stat-icon">⌖</div><span>Sedes disponibles</span><strong id="statLocations">—</strong></article>
+            <article class="stat-card"><div class="stat-icon">▦</div><span>Salas disponibles</span><strong id="statRooms">—</strong></article>
+            <article class="stat-card"><div class="stat-icon">▤</div><span>Mis reservas</span><strong id="statBookings">—</strong></article>
           </div>
 
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">DISCOVER</span>
-              <h3>Explora nuestros espacios</h3>
-            </div>
-            <button class="text-button" data-go="rooms">Ver todos →</button>
-          </div>
-          <div id="featuredRooms" class="cards-grid">
-            <div class="loading-card">Cargando espacios...</div>
-          </div>
+          <div class="section-heading"><div><span class="eyebrow">DISCOVER</span><h3>Explora nuestros espacios</h3></div><button class="text-button" data-go="rooms">Ver todos →</button></div>
+          <div id="featuredRooms" class="cards-grid"></div>
         </section>
 
-        <!-- LOCATIONS -->
         <section id="locationsView" class="view hidden">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">OUR LOCATIONS</span>
-              <h3>Explora nuestras sedes</h3>
-              <p class="muted">Encuentra tu próximo lugar de trabajo.</p>
-            </div>
-          </div>
+          <div class="section-heading"><div><span class="eyebrow">OUR LOCATIONS</span><h3>Nuestras sedes</h3></div></div>
           <div id="locationsList" class="cards-grid"></div>
         </section>
 
-        <!-- ROOMS -->
         <section id="roomsView" class="view hidden">
           <div class="section-heading">
-            <div>
-              <span class="eyebrow">PREMIUM SPACES</span>
-              <h3>Nuestras salas</h3>
-              <p class="muted">Espacios diseñados para crear, conectar y crecer.</p>
-            </div>
+            <div><span class="eyebrow">PREMIUM SPACES</span><h3>Nuestras salas</h3></div>
             <button class="btn btn-primary" data-go="bookings">+ Nueva reserva</button>
           </div>
           <div id="roomsList" class="cards-grid"></div>
         </section>
 
-        <!-- BOOKINGS -->
         <section id="bookingsView" class="view hidden">
-          <div class="section-heading">
-            <div>
-              <span class="eyebrow">BOOK YOUR SPACE</span>
-              <h3>Gestiona tus reservas</h3>
-              <p class="muted">Reserva el espacio perfecto para tu jornada.</p>
-            </div>
-          </div>
+          <div class="section-heading"><div><span class="eyebrow">BOOK YOUR SPACE</span><h3>Gestiona tus reservas</h3></div></div>
 
           <div class="booking-layout">
             <form id="bookingForm" class="panel booking-form">
               <h3>Nueva reserva</h3>
-              <p class="muted">Completa los datos de tu reserva.</p>
-
               <label for="roomId">Sala</label>
-              <select id="roomId" required>
-                <option value="">Selecciona una sala</option>
-              </select>
+              <select id="roomId" required><option value="">Selecciona una sala</option></select>
 
               <div id="memberField" class="hidden">
                 <label for="memberId">Miembro</label>
-                <select id="memberId">
-                  <option value="">Selecciona un miembro</option>
-                </select>
+                <select id="memberId"><option value="">Selecciona un miembro</option></select>
               </div>
 
               <label for="bookingDate">Fecha</label>
               <input type="date" id="bookingDate" required>
 
               <div class="form-row">
-                <div>
-                  <label for="startTime">Hora de inicio</label>
-                  <input type="time" id="startTime" required>
-                </div>
-                <div>
-                  <label for="endTime">Hora de fin</label>
-                  <input type="time" id="endTime" required>
-                </div>
+                <div><label for="startTime">Hora de inicio</label><input type="time" id="startTime" required></div>
+                <div><label for="endTime">Hora de fin</label><input type="time" id="endTime" required></div>
               </div>
 
               <label for="attendees">Número de asistentes</label>
               <input type="number" id="attendees" min="1" value="2" required>
-
               <p id="bookingError" class="error-message"></p>
-              <button class="btn btn-primary btn-full" type="submit" id="bookingButton">
-                Confirmar reserva →
-              </button>
+              <button class="btn btn-primary btn-full" type="submit" id="bookingButton">Confirmar reserva →</button>
             </form>
 
             <div class="panel booking-info">
               <span class="eyebrow">A BETTER WAY TO WORK</span>
               <h3>Tu productividad merece el mejor espacio.</h3>
               <p>Reserva salas profesionales para reuniones, proyectos y nuevas oportunidades.</p>
-              <div class="info-line"><span>✦</span> Espacios equipados</div>
-              <div class="info-line"><span>✦</span> Reservas flexibles</div>
-              <div class="info-line"><span>✦</span> Experiencia premium</div>
+              <div class="info-line">✦ Espacios equipados</div>
+              <div class="info-line">✦ Reservas flexibles</div>
+              <div class="info-line">✦ Experiencia premium</div>
             </div>
           </div>
 
-          <div class="section-heading table-heading">
-            <div>
-              <span class="eyebrow">BOOKING HISTORY</span>
-              <h3 id="bookingListTitle">Mis reservas</h3>
-            </div>
-            <button class="text-button" id="refreshBookings">Actualizar ↻</button>
-          </div>
+          <div class="section-heading"><div><span class="eyebrow">BOOKING HISTORY</span><h3>Reservas registradas</h3></div><button class="text-button" id="refreshBookings">Actualizar ↻</button></div>
           <div id="bookingsList" class="panel table-panel"></div>
         </section>
 
-        <!-- MEMBERS -->
         <section id="membersView" class="view hidden">
           <div class="section-heading">
-            <div>
-              <span class="eyebrow">COMMUNITY</span>
-              <h3>Miembros</h3>
-              <p class="muted">Consulta los miembros registrados en CoWorkHub.</p>
-            </div>
+            <div><span class="eyebrow">COMMUNITY</span><h3>Gestión de miembros</h3><p class="muted">Registra y administra los miembros de CoWorkHub.</p></div>
           </div>
+
+          <div class="panel booking-form">
+            <h3>Registrar nuevo miembro</h3>
+            <p class="muted">Se creará el miembro y su cuenta de acceso.</p>
+
+            <form id="memberForm">
+              <div class="form-row">
+                <div><label for="memberDocument">Documento</label><input id="memberDocument" required placeholder="Número de documento"></div>
+                <div><label for="memberName">Nombre completo</label><input id="memberName" required placeholder="Nombre y apellidos"></div>
+              </div>
+
+              <div class="form-row">
+                <div><label for="memberEmail">Correo electrónico</label><input id="memberEmail" type="email" required placeholder="correo@ejemplo.com"></div>
+                <div><label for="memberPlan">Plan de membresía</label><select id="memberPlan" required><option value="">Selecciona un plan</option></select></div>
+              </div>
+
+              <div class="form-row">
+                <div><label for="newMemberUsername">Usuario de acceso</label><input id="newMemberUsername" required placeholder="Ej. carlos01"></div>
+                <div><label for="newMemberPassword">Contraseña (mínimo 8 caracteres)</label><input id="newMemberPassword" type="password" minlength="8" required placeholder="Contraseña"></div>
+              </div>
+
+              <p id="memberError" class="error-message"></p>
+              <button class="btn btn-primary" type="submit" id="memberButton">Registrar miembro y cuenta →</button>
+            </form>
+          </div>
+
+          <div class="section-heading"><div><span class="eyebrow">MEMBERS DIRECTORY</span><h3>Miembros registrados</h3></div></div>
           <div id="membersList" class="panel table-panel"></div>
         </section>
       </div>
 
-      <footer class="app-footer">© 2026 CoWorkHub · PREMIUM WORKSPACE EXPERIENCE</footer>
+      <footer class="app-footer">© 2026 COWORKHUB · PREMIUM WORKSPACE EXPERIENCE</footer>
     </main>
   </section>
 
