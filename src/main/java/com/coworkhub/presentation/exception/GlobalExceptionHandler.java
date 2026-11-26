@@ -96,6 +96,21 @@ public ResponseEntity<Map<String, Object>> handleDuplicate(
     error.put("timestamp", LocalDateTime.now());
 
     return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+
+}
+@ExceptionHandler(IllegalArgumentException.class)
+public ResponseEntity<ApiErrorResponse> handleIllegalArgument(
+        IllegalArgumentException ex) {
+
+    ApiErrorResponse error = new ApiErrorResponse(
+            ex.getMessage(),
+            "BUSINESS_RULE_VIOLATION",
+            LocalDateTime.now()
+    );
+
+    return ResponseEntity
+            .status(HttpStatus.CONFLICT)
+            .body(error);
 }
 
 }

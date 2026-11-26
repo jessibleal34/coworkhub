@@ -13,7 +13,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-
+import jakarta.servlet.DispatcherType;
 import com.coworkhub.security.JwtAuthenticationFilter;
 
 @Configuration
@@ -52,17 +52,19 @@ public class SecurityConfig {
             )
 
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers(
-    "/actuator/health",
-    "/api/auth/login",
-    "/swagger-ui.html",
-    "/swagger-ui/**",
-    "/v3/api-docs",
-    "/v3/api-docs/**",
-    "/v3/api-docs.yaml"
-).permitAll()
-                .anyRequest().authenticated()
-            )
+    .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+    .requestMatchers(
+        "/error",
+        "/actuator/health",
+        "/api/auth/login",
+        "/swagger-ui.html",
+        "/swagger-ui/**",
+        "/v3/api-docs",
+        "/v3/api-docs/**",
+        "/v3/api-docs.yaml"
+    ).permitAll()
+    .anyRequest().authenticated()
+)
 
             .httpBasic(httpBasic -> httpBasic.disable())
 
