@@ -10,6 +10,7 @@ import com.coworkhub.persistence.entity.Booking;
 import com.coworkhub.persistence.entity.BookingStatus;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface BookingRepository extends JpaRepository<Booking, Long> {
 boolean existsByRoom_Id(Long roomId);
@@ -45,4 +46,5 @@ List<Booking> findByMember_IdAndStartTimeGreaterThanEqualAndStartTimeLessThanAnd
         LocalDateTime end,
         BookingStatus status
 );
+Optional<Booking> findById(Long id);
 }
