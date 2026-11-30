@@ -77,35 +77,36 @@ public class PaymentServiceImpl implements PaymentService {
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public List<PaymentResponse> getMemberPayments(
-            Long memberId,
-            String username) {
+public List<PaymentResponse> getMemberPayments(
+        Long memberId,
+        String username,
+        boolean isMember) {
 
-        memberRepository.findById(memberId)
-            .orElseThrow(() ->
-                new IllegalArgumentException("Miembro no encontrado")
-            );
+    memberRepository.findById(memberId)
+        .orElseThrow(() ->
+            new RuntimeException("Miembro no encontrado"));
 
+    if (isMember) {
         verifyOwnership(memberId, username);
-
-        return paymentRepository.findAllByMemberId(memberId)
-            .stream()
-            .map(this::toResponse)
-            .toList();
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public PaymentSummaryResponse getMemberPaymentSummary(
+    return paymentRepository.findAllByMemberId(memberId)
+        .stream()
+        .map(this::toResponse)
+        .toList();
+}
+     @Override
+     @Transactional(readOnly = true)
+      public PaymentSummaryResponse getMemberPaymentSummary(
             Long memberId,
-            String username) {
+            String username,
+             boolean isMember) {
 
         memberRepository.findById(memberId)
             .orElseThrow(() ->
                 new IllegalArgumentException("Miembro no encontrado")
             );
-
+      if (isMember)
         verifyOwnership(memberId, username);
 
         Long quantity =
@@ -143,8 +144,7 @@ public class PaymentServiceImpl implements PaymentService {
             payment.getBooking().getId(),
             payment.getMethod(),
             payment.getAmount(),
-            payment.getCreatedAt(),
-            payment.setCreatedAt(LocalDateTime.now(clock));
-        )
+            payment.getCreatedAt()
+        );
     }
 }

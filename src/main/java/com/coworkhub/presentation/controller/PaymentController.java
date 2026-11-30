@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping
+@RequestMapping("/api")
 public class PaymentController {
 
     private final PaymentService paymentService;
@@ -25,7 +25,8 @@ public class PaymentController {
         this.paymentService = paymentService;
     }
 
-    @PostMapping("/api/reservas/{id}/pago")
+    // Registrar un pago de una reserva
+    @PostMapping("/reservas/{id}/pago")
     @PreAuthorize("hasRole('MEMBER')")
     public ResponseEntity<PaymentResponse> payBooking(
             @PathVariable Long id,
@@ -33,33 +34,58 @@ public class PaymentController {
             Authentication authentication) {
 
         PaymentResponse response = paymentService.payBooking(
-            id,
-            request.medioPago(),
-            authentication.getName()
+                id,
+                request.medioPago(),
+                authentication.getName()
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @GetMapping("/api/miembros/{id}/pagos")
+    // Consultar los pagos de un miembro
+    @GetMapping("/miembros/{id}/pagos")
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     public ResponseEntity<List<PaymentResponse>> getMemberPayments(
             @PathVariable Long id,
             Authentication authentication) {
 
-        return ResponseEntity.ok(
-            paymentService.getMemberPayments(id, authentication.getName())
-        );
+        boolean isMember = isMember(authentication);
+
+        List<PaymentResponse> payments =
+                paymentService.getMemberPayments(
+                        id,
+                        authentication.getName(),
+                        isMember
+                );
+
+        return ResponseEntity.ok(payments);
     }
 
-    @GetMapping("/api/miembros/{id}/pagos/resumen")
+    // Consultar resumen de pagos de un miembro
+    @GetMapping("/miembros/{id}/pagos/resumen")
     @PreAuthorize("hasAnyRole('ADMIN', 'RECEPTIONIST', 'MEMBER')")
     public ResponseEntity<PaymentSummaryResponse> getMemberPaymentSummary(
             @PathVariable Long id,
             Authentication authentication) {
 
-        return ResponseEntity.ok(
-            paymentService.getMemberPaymentSummary(id, authentication.getName())
-        );
+        boolean isMember = isMember(authentication);
+
+        PaymentSummaryResponse summary =
+                paymentService.getMemberPaymentSummary(
+                        id,
+                        authentication.getName(),
+                        isMember
+                );
+
+        return ResponseEntity.ok(summary);
+    }
+
+    // Verificar si el usuario autenticado tiene rol MEMBER
+    private boolean isMember(Authentication authentication) {
+
+        return authentication.getAuthorities()
+                .stream()
+                .anyMatch(authority ->
+                        authority.getAuthority().equals("ROLE_MEMBER"));
     }
 }

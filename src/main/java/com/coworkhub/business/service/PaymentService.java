@@ -15,12 +15,14 @@ public interface PaymentService {
     );
 
     List<PaymentResponse> getMemberPayments(
-        Long memberId,
-        String username
-    );
+    Long memberId,
+    String username,
+    boolean isMember
+);
 
-    PaymentSummaryResponse getMemberPaymentSummary(
-        Long memberId,
-        String username
-    );
+PaymentSummaryResponse getMemberPaymentSummary(
+    Long memberId,
+    String username,
+    boolean isMember
+);
 }
