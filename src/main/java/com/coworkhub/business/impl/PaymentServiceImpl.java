@@ -143,7 +143,8 @@ public class PaymentServiceImpl implements PaymentService {
             payment.getBooking().getId(),
             payment.getMethod(),
             payment.getAmount(),
-            payment.getCreatedAt()
-        );
+            payment.getCreatedAt(),
+            payment.setCreatedAt(LocalDateTime.now(clock));
+        )
     }
 }
